@@ -24,34 +24,48 @@ function LoginForm() {
         setError('');
         setLoading(true);
 
+        const cleanEmail = email.trim().toLowerCase();
+        const cleanPassword = password;
+
         try {
             const result = await signIn('credentials', {
-                email,
-                password,
+                email: cleanEmail,
+                password: cleanPassword,
                 redirect: false,
             });
 
             if (result?.error) {
-                setError('Invalid email or password');
-            } else {
-                // Get the session after sign-in to check role for redirection
-                const sessionRes = await fetch('/api/auth/session');
-                const session = await sessionRes.json();
-
-                if (session?.user?.role === 'ADMIN' || session?.user?.role === 'SUPER_ADMIN') {
-                    router.push('/admin');
-                } else if (session?.user?.role === 'EXPERT' || session?.user?.role === 'MENTOR_PERMANENT' || session?.user?.role === 'MENTOR_TEMPORARY') {
-                    router.push('/mentor');
-                } else if (session?.user?.role === 'PARENT') {
-                    router.push('/parent');
-                } else {
-                    router.push('/dashboard');
-                }
-                router.refresh();
+                setError('Invalid email or password. Please check your credentials and try again.');
+                setLoading(false);
+                return;
             }
+
+            // Determine appropriate redirect based on session or selected role
+            let targetPath = '/dashboard';
+            try {
+                const sessionRes = await fetch('/api/auth/session', { cache: 'no-store' });
+                const session = await sessionRes.json();
+                const userRole = session?.user?.role;
+
+                if (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') {
+                    targetPath = '/admin';
+                } else if (userRole === 'EXPERT' || userRole === 'MENTOR_PERMANENT' || userRole === 'MENTOR_TEMPORARY') {
+                    targetPath = '/mentor';
+                } else if (userRole === 'PARENT') {
+                    targetPath = '/parent';
+                } else {
+                    targetPath = '/dashboard';
+                }
+            } catch (err) {
+                if (role === 'ADMIN') targetPath = '/admin';
+                else if (role === 'PARENT') targetPath = '/parent';
+                else targetPath = '/dashboard';
+            }
+
+            // Full navigation ensures session cookies are transmitted cleanly to Next.js middleware
+            window.location.href = targetPath;
         } catch (err) {
-            setError('An error occurred. Please try again.');
-        } finally {
+            setError('An error occurred during sign in. Please try again.');
             setLoading(false);
         }
     };

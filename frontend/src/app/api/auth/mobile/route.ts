@@ -10,30 +10,53 @@ export async function POST(req: Request) {
         const body = await req.json();
         const { email, password } = body;
 
-        if (!email || !password) {
+        const rawEmail = typeof email === 'string' ? email.trim() : '';
+        const normalizedEmail = rawEmail.toLowerCase();
+        const rawPassword = typeof password === 'string' ? password : '';
+
+        if (!normalizedEmail || !rawPassword) {
             return NextResponse.json({ success: false, error: 'Email and password are required' }, { status: 400 });
         }
 
-        const user = await prisma.user.findUnique({
-            where: { email },
-            include: {
-                clientProfile: true,
-                mentorProfile: {
-                    include: {
-                        assignments: {
-                            where: { isActive: true },
-                            select: { clientProfileId: true, permissions: true }
-                        }
+        const includeRelations = {
+            clientProfile: true,
+            mentorProfile: {
+                include: {
+                    assignments: {
+                        where: { isActive: true },
+                        select: { clientProfileId: true, permissions: true }
                     }
                 }
             }
+        };
+
+        let user = await prisma.user.findUnique({
+            where: { email: normalizedEmail },
+            include: includeRelations
         });
+
+        if (!user) {
+            user = await prisma.user.findFirst({
+                where: { email: { equals: normalizedEmail, mode: 'insensitive' } },
+                include: includeRelations
+            });
+        }
+
+        if (!user && rawEmail && rawEmail !== normalizedEmail) {
+            user = await prisma.user.findUnique({
+                where: { email: rawEmail },
+                include: includeRelations
+            });
+        }
 
         if (!user) {
             return NextResponse.json({ success: false, error: 'Invalid credentials' }, { status: 401 });
         }
 
-        const isPasswordValid = await compare(password, user.password);
+        let isPasswordValid = await compare(rawPassword, user.password);
+        if (!isPasswordValid && rawPassword.trim() !== rawPassword) {
+            isPasswordValid = await compare(rawPassword.trim(), user.password);
+        }
 
         if (!isPasswordValid) {
             return NextResponse.json({ success: false, error: 'Invalid credentials' }, { status: 401 });

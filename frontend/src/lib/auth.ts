@@ -5,9 +5,11 @@ import prisma from './prisma'
 import jwt from 'jsonwebtoken'
 import { headers } from 'next/headers'
 
+const AUTH_SECRET = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "fallback_secret_key_career_guidance_platform_2026_prod";
+
 const { handlers, auth: nextAuth, signIn, signOut } = NextAuth({
   trustHost: true,
-  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || "fallback_secret_key_career_guidance_platform_2026_prod",
+  secret: AUTH_SECRET,
   providers: [
     CredentialsProvider({
       name: 'credentials',
@@ -20,29 +22,57 @@ const { handlers, auth: nextAuth, signIn, signOut } = NextAuth({
           return null
         }
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email as string },
-          include: {
-            clientProfile: true,
-            mentorProfile: {
-              include: {
-                assignments: {
-                  where: { isActive: true },
-                  select: { clientProfileId: true, permissions: true }
-                }
+        const rawEmail = typeof credentials.email === 'string' ? credentials.email.trim() : '';
+        const normalizedEmail = rawEmail.toLowerCase();
+        const rawPassword = typeof credentials.password === 'string' ? credentials.password : '';
+
+        if (!normalizedEmail || !rawPassword) {
+          return null
+        }
+
+        const includeRelations = {
+          clientProfile: true,
+          mentorProfile: {
+            include: {
+              assignments: {
+                where: { isActive: true },
+                select: { clientProfileId: true, permissions: true }
               }
             }
           }
-        })
+        };
+
+        // 1. Try exact match with normalized lowercase email
+        let user = await prisma.user.findUnique({
+          where: { email: normalizedEmail },
+          include: includeRelations
+        });
+
+        // 2. Fallback: Case-insensitive search if not found
+        if (!user) {
+          user = await prisma.user.findFirst({
+            where: { email: { equals: normalizedEmail, mode: 'insensitive' } },
+            include: includeRelations
+          });
+        }
+
+        // 3. Fallback: Try rawEmail directly if different from normalized
+        if (!user && rawEmail && rawEmail !== normalizedEmail) {
+          user = await prisma.user.findUnique({
+            where: { email: rawEmail },
+            include: includeRelations
+          });
+        }
 
         if (!user) {
           return null
         }
 
-        const isPasswordValid = await compare(
-          credentials.password as string,
-          user.password
-        )
+        // Validate password (support exact match or trimmed match for copied/pasted accidental spaces)
+        let isPasswordValid = await compare(rawPassword, user.password);
+        if (!isPasswordValid && rawPassword.trim() !== rawPassword) {
+          isPasswordValid = await compare(rawPassword.trim(), user.password);
+        }
 
         if (!isPasswordValid) {
           return null
@@ -118,7 +148,7 @@ const checkBearerToken = async () => {
 
     if (authHeader && authHeader.startsWith('Bearer ')) {
       const token = authHeader.substring(7);
-      const decoded = jwt.verify(token, process.env.NEXTAUTH_SECRET || 'fallback_secret_for_development') as any;
+      const decoded = jwt.verify(token, AUTH_SECRET) as any;
 
       if (decoded && decoded.id) {
         return {
