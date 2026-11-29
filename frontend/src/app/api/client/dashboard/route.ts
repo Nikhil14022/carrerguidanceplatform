@@ -144,6 +144,16 @@ export async function GET() {
     }
 
     // NOTE: Modules are never auto-unlocked. Admin/mentor must unlock specific modules manually.
+    // Ensure modules that have submitted or approved responses always reflect as completed/submitted
+    clientProfile.modules = clientProfile.modules.map((m: any) => {
+      if (m.response?.approvedAt || m.status === 'APPROVED') {
+        return { ...m, status: 'APPROVED' };
+      }
+      if (m.response?.submittedAt && m.status !== 'REJECTED') {
+        return { ...m, status: 'SUBMITTED' };
+      }
+      return m;
+    });
 
     const completedModules = clientProfile.modules.filter(
       (m: any) => ['SUBMITTED', 'UNDER_REVIEW', 'APPROVED'].includes(m.status)

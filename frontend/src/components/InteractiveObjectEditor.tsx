@@ -10,7 +10,13 @@ interface InteractiveObjectEditorProps {
 
 function isFilePathUrl(v: any): boolean {
     if (typeof v !== 'string') return false;
-    return v.startsWith('/api/upload/') || v.startsWith('/uploads/');
+    const trimmed = v.trim();
+    if (!trimmed) return false;
+    return trimmed.startsWith('/api/upload/') || 
+           trimmed.startsWith('/uploads/') || 
+           trimmed.includes('/api/upload/') || 
+           trimmed.includes('/uploads/') ||
+           /\.(pdf|png|jpg|jpeg|gif|webp|docx?|xlsx?)$/i.test(trimmed);
 }
 
 function getCleanFileName(filepath: string): string {
@@ -37,7 +43,7 @@ export default function InteractiveObjectEditor({
     // Helper: File Upload Question or File URL list
     const isFileMode =
         questionType === 'file' ||
-        (Array.isArray(value) && value.length > 0 && value.every(isFilePathUrl)) ||
+        (Array.isArray(value) && value.some(isFilePathUrl)) ||
         isFilePathUrl(value);
 
     if (isFileMode) {
@@ -249,7 +255,8 @@ export default function InteractiveObjectEditor({
                                                         next[idx] = { ...next[idx], name: e.target.value };
                                                         updateEntries(key, next);
                                                     }}
-                                                    className={`w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-slate-100 outline-none ${focusBorderClass}`}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                    className={`w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 outline-none ${focusBorderClass}`}
                                                 />
                                             </div>
                                             <div>
@@ -265,7 +272,8 @@ export default function InteractiveObjectEditor({
                                                         next[idx] = { ...next[idx], grade: e.target.value };
                                                         updateEntries(key, next);
                                                     }}
-                                                    className={`w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-slate-100 outline-none ${focusBorderClass}`}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                    className={`w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 outline-none ${focusBorderClass}`}
                                                 />
                                             </div>
                                             {entries.length > 1 && (
@@ -432,14 +440,16 @@ export default function InteractiveObjectEditor({
                                     value={String(val ?? '')}
                                     onChange={e => handleValueChange(key, e.target.value)}
                                     rows={3}
-                                    className={`w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none ${focusBorderClass}`}
+                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                    className={`w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 outline-none ${focusBorderClass}`}
                                 />
                             ) : (
                                 <input
                                     type="text"
                                     value={String(val ?? '')}
                                     onChange={e => handleValueChange(key, e.target.value)}
-                                    className={`w-full bg-slate-950 border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none ${focusBorderClass}`}
+                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                    className={`w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 outline-none ${focusBorderClass}`}
                                 />
                             )}
                         </div>
@@ -482,7 +492,8 @@ export default function InteractiveObjectEditor({
                             type="text"
                             value={String(item ?? '')}
                             onChange={e => handleArrayItemChange(idx, e.target.value)}
-                            className={`flex-1 bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-slate-200 outline-none ${focusBorderClass}`}
+                            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                            className={`flex-1 bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 outline-none ${focusBorderClass}`}
                         />
                         <button
                             type="button"
@@ -515,7 +526,8 @@ export default function InteractiveObjectEditor({
                 onChange={e => onChange(e.target.value)}
                 rows={4}
                 placeholder="Enter answer..."
-                className={`w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 outline-none ${focusBorderClass}`}
+                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                className={`w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 outline-none ${focusBorderClass}`}
             />
         );
     }
@@ -526,7 +538,8 @@ export default function InteractiveObjectEditor({
             value={strVal}
             onChange={e => onChange(e.target.value)}
             placeholder="Enter answer..."
-            className={`w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 outline-none ${focusBorderClass}`}
+            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+            className={`w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 outline-none ${focusBorderClass}`}
         />
     );
 }

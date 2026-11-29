@@ -907,7 +907,8 @@ export default function ModuleEngine({
                                             spellCheck={true}
                                             autoCorrect="on"
                                             autoCapitalize="sentences"
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-5 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-base leading-relaxed resize-y"
+                                            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                            className="w-full bg-white border border-slate-300 rounded-xl p-5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-base leading-relaxed resize-y"
                                             onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })}
                                         />
                                         {q.allowFileUpload && renderFileUpload(q)}
@@ -920,7 +921,8 @@ export default function ModuleEngine({
                                     placeholder={q?.placeholder || "Enter number..."}
                                     value={answers[q.id] || ''}
                                     disabled={isReadOnly}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-5 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-lg"
+                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                    className="w-full bg-white border border-slate-300 rounded-xl p-5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-lg"
                                     onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })}
                                 />
                             )}
@@ -976,7 +978,8 @@ export default function ModuleEngine({
                                                 placeholder="e.g., 15/11/2008 or 15th November 2008"
                                                 value={rawVal}
                                                 disabled={isReadOnly}
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-base font-medium"
+                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all text-base font-medium"
                                                 onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })}
                                             />
                                         </div>
@@ -988,8 +991,9 @@ export default function ModuleEngine({
                                                 <select
                                                     value={day}
                                                     disabled={isReadOnly}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
                                                     onChange={(e) => updateDateParts(e.target.value, month, year)}
-                                                    className="bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+                                                    className="bg-white border border-slate-300 rounded-lg p-3 text-sm text-slate-900 focus:outline-none focus:border-indigo-500"
                                                 >
                                                     <option value="">Day</option>
                                                     {Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0')).map(d => (
@@ -999,8 +1003,9 @@ export default function ModuleEngine({
                                                 <select
                                                     value={month}
                                                     disabled={isReadOnly}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
                                                     onChange={(e) => updateDateParts(day, e.target.value, year)}
-                                                    className="bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+                                                    className="bg-white border border-slate-300 rounded-lg p-3 text-sm text-slate-900 focus:outline-none focus:border-indigo-500"
                                                 >
                                                     <option value="">Month</option>
                                                     {monthsList.map(m => (
@@ -1010,8 +1015,9 @@ export default function ModuleEngine({
                                                 <select
                                                     value={year}
                                                     disabled={isReadOnly}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
                                                     onChange={(e) => updateDateParts(day, month, e.target.value)}
-                                                    className="bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+                                                    className="bg-white border border-slate-300 rounded-lg p-3 text-sm text-slate-900 focus:outline-none focus:border-indigo-500"
                                                 >
                                                     <option value="">Year</option>
                                                     {Array.from({ length: 60 }, (_, i) => String(2020 - i)).map(y => (
@@ -1152,7 +1158,8 @@ export default function ModuleEngine({
                                                 spellCheck={true}
                                                 autoCorrect="on"
                                                 autoCapitalize="sentences"
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm"
+                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm"
                                                 onChange={(e) => setAnswers({ ...answers, [`${q.id}_reason`]: e.target.value })}
                                             />
                                         </div>
@@ -1201,7 +1208,8 @@ export default function ModuleEngine({
                                             spellCheck={true}
                                             autoCorrect="on"
                                             autoCapitalize="sentences"
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 mt-2 text-sm"
+                                            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                            className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 mt-2 text-sm"
                                             onChange={(e) => setAnswers({ ...answers, [`${q.id}_reason`]: e.target.value })}
                                         />
                                     </div>
@@ -1249,7 +1257,8 @@ export default function ModuleEngine({
                                             autoCorrect="on"
                                             autoCapitalize="sentences"
                                             placeholder={q.openTextPlaceholder || "Add your notes, examples, or thoughts here..."}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed"
+                                            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                            className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed"
                                             onChange={(e) => setAnswers({ ...answers, [`${q.id}_open_text`]: e.target.value })}
                                         />
                                     </div>
@@ -1397,7 +1406,8 @@ export default function ModuleEngine({
                                             autoCorrect="on"
                                             autoCapitalize="sentences"
                                             placeholder={q.openTextPlaceholder || "Add any extra words, notes, or thoughts here..."}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed"
+                                            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                            className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed"
                                             onChange={(e) => setAnswers({ ...answers, [`${q.id}_open_text`]: e.target.value })}
                                         />
                                     </div>
@@ -1562,7 +1572,7 @@ export default function ModuleEngine({
                                         {tableData.map((row: any, i: number) => {
                                             const isRowPrefilled = isPrefilled && i < q.prefilledRows.length;
                                             return (
-                                                <div key={i} className={`flex grid ${gridColsClass} gap-4 items-start`}>
+                                                 <div key={i} className={`flex grid ${gridColsClass} gap-4 items-start`}>
                                                     <input
                                                         type="text"
                                                         value={row.col1 ?? ''}
@@ -1571,7 +1581,8 @@ export default function ModuleEngine({
                                                         spellCheck={true}
                                                         autoCorrect="on"
                                                         placeholder={q.col1Placeholder || '...'}
-                                                        className={`w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 ${isRowPrefilled ? 'text-indigo-400 font-semibold bg-slate-900/50 cursor-not-allowed border-slate-800' : ''}`}
+                                                        style={{ color: '#0f172a', backgroundColor: isRowPrefilled ? '#f1f5f9' : '#ffffff', borderColor: '#cbd5e1' }}
+                                                        className={`w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 ${isRowPrefilled ? 'font-semibold bg-slate-100 cursor-not-allowed' : ''}`}
                                                         onChange={(e) => {
                                                             if (isRowPrefilled) return;
                                                             const newData = [...tableData];
@@ -1584,7 +1595,8 @@ export default function ModuleEngine({
                                                             <select
                                                                 value={row.col2 ?? ''}
                                                                 disabled={isReadOnly}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 focus:outline-none focus:border-indigo-500 text-sm"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 focus:outline-none focus:border-indigo-500 text-sm"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col2: e.target.value };
@@ -1593,7 +1605,7 @@ export default function ModuleEngine({
                                                             >
                                                                 <option value="">Select Option...</option>
                                                                 {q.col2Options.map((opt: string) => (
-                                                                    <option key={opt} value={opt} className="bg-slate-950">{opt}</option>
+                                                                    <option key={opt} value={opt} className="bg-white text-slate-900">{opt}</option>
                                                                 ))}
                                                             </select>
                                                         ) : (q.useTextarea || q.id === 'demo_hobbies' || q.id === 'visual_games') ? (
@@ -1605,7 +1617,8 @@ export default function ModuleEngine({
                                                                 autoCorrect="on"
                                                                 autoCapitalize="sentences"
                                                                 placeholder={q.col2Placeholder || '...'}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 resize-y"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col2: e.target.value };
@@ -1620,7 +1633,8 @@ export default function ModuleEngine({
                                                                 spellCheck={true}
                                                                 autoCorrect="on"
                                                                 placeholder={q.col2Placeholder || '...'}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col2: e.target.value };
@@ -1634,7 +1648,8 @@ export default function ModuleEngine({
                                                             <select
                                                                 value={row.col3}
                                                                 disabled={isReadOnly}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 focus:outline-none focus:border-indigo-500 text-sm"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 focus:outline-none focus:border-indigo-500 text-sm"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col3: e.target.value };
@@ -1643,7 +1658,7 @@ export default function ModuleEngine({
                                                             >
                                                                 <option value="">Select Option...</option>
                                                                 {q.col3Options.map((opt: string) => (
-                                                                    <option key={opt} value={opt} className="bg-slate-950">{opt}</option>
+                                                                    <option key={opt} value={opt} className="bg-white text-slate-900">{opt}</option>
                                                                 ))}
                                                             </select>
                                                         ) : q.useTextarea ? (
@@ -1652,7 +1667,8 @@ export default function ModuleEngine({
                                                                 disabled={isReadOnly}
                                                                 rows={3}
                                                                 placeholder={q.col3Placeholder || '...'}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 resize-y"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col3: e.target.value };
@@ -1665,7 +1681,8 @@ export default function ModuleEngine({
                                                                 value={q.id === 'demo_exams' && row.col2 !== 'Completed' ? '' : row.col3}
                                                                 disabled={isReadOnly || (q.id === 'demo_exams' && row.col2 !== 'Completed')}
                                                                 placeholder={q.id === 'demo_exams' && row.col2 !== 'Completed' ? 'Locked (Completed status required)' : (q.col3Placeholder || '...')}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col3: e.target.value };
@@ -1679,7 +1696,8 @@ export default function ModuleEngine({
                                                             <select
                                                                 value={row.col4}
                                                                 disabled={isReadOnly}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 focus:outline-none focus:border-indigo-500 text-sm"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 focus:outline-none focus:border-indigo-500 text-sm"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col4: e.target.value };
@@ -1688,7 +1706,7 @@ export default function ModuleEngine({
                                                             >
                                                                 <option value="">Select Option...</option>
                                                                 {q.col4Options.map((opt: string) => (
-                                                                    <option key={opt} value={opt} className="bg-slate-950">{opt}</option>
+                                                                    <option key={opt} value={opt} className="bg-white text-slate-900">{opt}</option>
                                                                 ))}
                                                             </select>
                                                         ) : q.useTextarea ? (
@@ -1697,7 +1715,8 @@ export default function ModuleEngine({
                                                                 disabled={isReadOnly}
                                                                 rows={3}
                                                                 placeholder={q.col4Placeholder || '...'}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 resize-y"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col4: e.target.value };
@@ -1710,7 +1729,8 @@ export default function ModuleEngine({
                                                                 value={row.col4}
                                                                 disabled={isReadOnly}
                                                                 placeholder={q.col4Placeholder || '...'}
-                                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+                                                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                                className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
                                                                 onChange={(e) => {
                                                                     const newData = [...tableData];
                                                                     newData[i] = { ...newData[i], col4: e.target.value };
@@ -1787,7 +1807,8 @@ export default function ModuleEngine({
                                                     spellCheck={true}
                                                     autoCorrect="on"
                                                     placeholder={q.openTextPlaceholder || "Type in detail here..."}
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed resize-y"
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                    className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed resize-y"
                                                     onChange={(e) => setAnswers({ ...answers, [`${q.id}_open_text`]: e.target.value })}
                                                 />
                                             </div>
@@ -1796,14 +1817,15 @@ export default function ModuleEngine({
                                             <div className="space-y-2 mt-6">
                                                 <p className="text-xs font-bold text-indigo-400 uppercase tracking-widest">Additional Info &amp; Notes about your Hobbies (Optional)</p>
                                                 <textarea
-                                                    value={answers[`demo_hobbies_notes`] || ''}
+                                                    value={answers[`demo_hobbies_notes`] || answers[`demo_hobbies_open_text`] || ''}
                                                     disabled={isReadOnly}
                                                     rows={5}
                                                     spellCheck={true}
                                                     autoCorrect="on"
                                                     placeholder="Describe your hobbies, achievements, or any additional details you want to share..."
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed resize-y"
-                                                    onChange={(e) => setAnswers({ ...answers, demo_hobbies_notes: e.target.value })}
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                    className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-sm leading-relaxed resize-y"
+                                                    onChange={(e) => setAnswers({ ...answers, demo_hobbies_notes: e.target.value, demo_hobbies_open_text: e.target.value })}
                                                 />
                                             </div>
                                         )}
@@ -2112,13 +2134,14 @@ export default function ModuleEngine({
                                                         }
                                                         setAnswers({ ...answers, [q.id]: newData });
                                                     }}
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 focus:outline-none focus:border-indigo-500"
+                                                    style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                    className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 focus:outline-none focus:border-indigo-500"
                                                 >
                                                     <option value="">Select an option from dropdown...</option>
                                                     {availableOptions?.map((opt: any) => (
-                                                        <option key={opt.id} value={opt.text} className="bg-slate-950">{opt.text}</option>
+                                                        <option key={opt.id} value={opt.text} className="bg-white text-slate-900">{opt.text}</option>
                                                     ))}
-                                                    <option value="__OTHER__" className="bg-slate-950 font-bold">Other (Type your own genre / option)</option>
+                                                    <option value="__OTHER__" className="bg-white text-slate-900 font-bold">Other (Type your own genre / option)</option>
                                                 </select>
                                                 {isCustom && (
                                                     <input
@@ -2133,7 +2156,8 @@ export default function ModuleEngine({
                                                             newData[idx] = { ...newData[idx], option: e.target.value, isOther: true };
                                                             setAnswers({ ...answers, [q.id]: newData });
                                                         }}
-                                                        className="w-full bg-slate-950 border border-indigo-500/50 rounded-xl p-3.5 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 text-sm"
+                                                        style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                                        className="w-full bg-white border border-slate-300 rounded-xl p-3.5 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 text-sm"
                                                     />
                                                 )}
                                             </div>
@@ -2581,7 +2605,8 @@ export default function ModuleEngine({
                                         spellCheck={true}
                                         autoCorrect="on"
                                         placeholder="Write any additional notes, context, or observations here..."
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 text-sm leading-relaxed resize-y"
+                                        style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                        className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 text-sm leading-relaxed resize-y"
                                         onChange={(e) => setAnswers({ ...answers, [`${q.id}_open_text`]: e.target.value })}
                                     />
                                 </div>
@@ -2658,7 +2683,8 @@ export default function ModuleEngine({
                                 value={newComment}
                                 onChange={(e) => setNewComment(e.target.value)}
                                 placeholder="Reply or ask a question..."
-                                className="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 pr-12 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 resize-none"
+                                style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+                                className="w-full bg-white border border-slate-300 rounded-lg p-3 pr-12 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 resize-none"
                                 rows={2}
                             />
                             <button

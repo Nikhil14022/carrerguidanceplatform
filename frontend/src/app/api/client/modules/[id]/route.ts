@@ -58,9 +58,16 @@ export async function GET(
       return NextResponse.json({ error: 'Module is locked' }, { status: 403 })
     }
 
+    const isSubmittedOrApproved =
+      clientModule.status === 'APPROVED' ||
+      clientModule.status === 'SUBMITTED' ||
+      clientModule.status === 'UNDER_REVIEW' ||
+      Boolean(clientModule.response?.approvedAt) ||
+      Boolean(clientModule.response?.submittedAt);
+
     const effectiveStatus =
-      clientModule.response?.approvedAt && clientModule.status === 'UNLOCKED'
-        ? 'APPROVED'
+      (!isTeam && isSubmittedOrApproved)
+        ? (clientModule.status === 'APPROVED' || clientModule.response?.approvedAt ? 'APPROVED' : 'SUBMITTED')
         : clientModule.status;
 
     return NextResponse.json({

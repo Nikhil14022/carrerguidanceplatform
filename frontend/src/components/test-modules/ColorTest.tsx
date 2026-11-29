@@ -376,7 +376,8 @@ export default function ColorTest({ answers, setAnswers, onSubmit, readOnly = fa
             autoCorrect="on"
             placeholder="Write any additional notes or thoughts about your choices here..."
             onChange={(e) => setAnswers({ ...answers, __clientNotes: e.target.value })}
-            className="w-full bg-gray-950 border border-gray-800 rounded-xl p-3 text-sm text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-indigo-500 resize-y"
+            style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+            className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
           />
         </div>
 

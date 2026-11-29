@@ -507,7 +507,8 @@ export default function RIASECTest({
           autoCorrect="on"
           placeholder="Add any personal notes, reflections, or observations about these interests..."
           onChange={(e) => setAnswers({ ...answers, __clientNotes: e.target.value })}
-          className="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+          style={{ color: '#0f172a', backgroundColor: '#ffffff', borderColor: '#cbd5e1' }}
+          className="w-full bg-white border border-slate-300 rounded-xl p-3 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
         />
       </div>
 
